@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a; /* slate-900 */
+  --muted: #475569; /* slate-600 */
+  --primary: #4f46e5; /* indigo-600 */
+  --primary-700: #4338ca; /* indigo-700 */
+  --accent: #06b6d4; /* cyan-500 */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jakarta), var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b1020; /* deep indigo/blue */
+    --foreground: #e2e8f0; /* slate-200 */
+    --muted: #94a3b8; /* slate-400 */
+    --primary: #818cf8; /* indigo-400 */
+    --primary-700: #6366f1; /* indigo-500 */
+    --accent: #22d3ee; /* cyan-400 */
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: radial-gradient(1200px 800px at 20% 0%, #eef2ff 0%, transparent 60%),
+              radial-gradient(1000px 600px at 90% 10%, #ecfeff 0%, transparent 55%),
+              var(--background);
+  color: var(--foreground);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+.card {
+  @apply bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 border border-gray-200 rounded-2xl shadow-sm;
+}
+
+.btn-primary {
+  @apply bg-indigo-600 hover:bg-indigo-700 text-white transition-colors;
+}
+
+.btn-outline-primary {
+  @apply border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-50 transition-colors;
+}
